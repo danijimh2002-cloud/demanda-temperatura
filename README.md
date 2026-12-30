@@ -2,9 +2,8 @@
 
 ¿Cuánto sube el consumo eléctrico cuando hace mucho frío o mucho calor?
 
-Esta **primera parte** descarga la demanda diaria y la temperatura, las valida y las guarda en CSV.
-La carga en PostgreSQL, las consultas y Docker Compose (parte 2) todavía no están hechas, así que
-la pregunta aún no está respondida.
+Descarga la demanda diaria y la temperatura, las valida, las guarda en CSV, las carga en PostgreSQL
+y las analiza con 5 consultas SQL. Faltan Docker Compose y escribir las conclusiones.
 
 ## Cómo ejecutarlo (PowerShell)
 
@@ -27,9 +26,32 @@ python -m venv .venv
 Los archivos quedan en `datos/`: `demanda.csv`, `temperatura.csv`, `rechazados.csv` y `resumen.json`.
 Se puede elegir el periodo con `--desde 2025-01-01 --hasta 2025-12-31`.
 
+## Base de datos
+
+Con Docker abierto, arranca un PostgreSQL local (sin contraseña y accesible solo desde tu equipo):
+
+```powershell
+docker run -d --name demanda-postgres -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=demanda -p 127.0.0.1:5432:5432 postgres:16
+```
+
+```powershell
+.venv\Scripts\python -m src.bd cargar
+```
+
+```powershell
+.venv\Scripts\python -m src.bd consultas
+```
+
+Hay 3 tablas ([esquema](sql/esquema.sql)): `dias`, `demanda` y `temperatura`. Cargar otra vez sustituye
+los datos en una sola transacción. Las [consultas](sql/consultas/) responden: consumo por tramo de
+temperatura, por mes, laborables frente a fin de semana, días de más consumo y cambio interanual.
+
+Las pruebas de la base de datos solo se ejecutan si existe `TEST_DATABASE_URL`
+(por ejemplo, `postgresql://postgres@127.0.0.1:5432/demanda`); la CI las ejecuta siempre.
+
 ## Tecnologías
 
-Python 3.14, requests, pandas, pytest y GitHub Actions.
+Python 3.14, requests, pandas, PostgreSQL 16, psycopg, Docker, pytest y GitHub Actions.
 
 ## Qué se comprueba
 
