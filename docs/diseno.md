@@ -24,7 +24,7 @@ portfolio cuenta como no comercial. Por eso **los datos descargados no se suben 
 - **Un día solo vale si es anterior a la fecha de última actualización de REE**: el día de la actualización puede estar a medias.
 - Nada se descarta en silencio: cada fila rechazada se guarda con su motivo, y los días que faltan se listan.
 - Rangos plausibles (decisión propia, ajustable): demanda 300.000–1.200.000; temperatura −20 a 45 °C.
-- La demanda se trata como MWh. La respuesta de la API no indica la unidad: **pendiente de confirmar en la web de REE** antes de publicarlo.
+- La demanda se trata como MWh. La respuesta de la API no indica la unidad; confirmado el 31-12-2026 con el gráfico de la web de REE, en GWh.
 
 ## Alternativas consideradas
 | Opción | Pros y contras | Resultado |
