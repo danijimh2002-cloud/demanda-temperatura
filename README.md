@@ -20,6 +20,7 @@ Demanda diaria de lunes a viernes entre el 01-01-2024 y el 29-12-2026, comparada
 suaves (temperatura media de 15 a 20 °C):
 
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb"}}}}%%
 xychart-beta
     title "Consumo de más frente a días de 15 a 20 °C (%)"
     x-axis ["menos de 10", "10 a 15", "15 a 20", "20 a 25", "25 o más"]
